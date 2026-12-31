@@ -1,0 +1,99 @@
+{
+    "$schema": "https://opencode.ai/config.json",
+    "model": "agent/agent-mistral",
+    "providers": {
+        "agent": {
+            "env": [
+                "LITELLM_MASTER_KEY"
+            ],
+            "name": "Agent NVIDIA via LiteLLM local",
+            "models": {
+                "agent-nano": {
+                    "name": "Agent Nano (cle Agent)"
+                },
+                "agent-nemotron": {
+                    "name": "Agent Nemotron (cle Agent)"
+                },
+                "agent-mistral": {
+                    "name": "Agent Mistral (cle Agent)"
+                }
+            },
+            "settings": {
+                "apiKey": "{file:C:/Users/pisti/.config/opencode/secrets/litellm-master-key.txt}",
+                "baseURL": "http://127.0.0.1:4000/v1"
+            },
+            "package": "@opencode/ai/providers/openai-compatible"
+        }
+    },
+    "mcp": {
+        "servers": {
+            "telegram_agent": {
+                "environment": {
+                    "TELEGRAM_STATE_FILE": "C:\\Users\\pisti\\AI-Setup\\scripts\telegram-state-agent.json",
+                    "TELEGRAM_ENV_FILE": "C:\\Users\\pisti\\AI-Setup\\.env",
+                    "PYTHONUTF8": "1",
+                    "TELEGRAM_BOT_KEY_NAME": "TELEGRAM_BOT_AGENT"
+                },
+                "command": [
+                    "C:\\Users\\pisti\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+                    "C:\\Users\\pisti\\AI-Setup\\scripts\telegram-mcp.py"
+                ],
+                "type": "local",
+                "codemode": false,
+                "cwd": "C:\\Users\\pisti\\AI-Setup\\scripts",
+                "protocol": "legacy"
+            },
+            "telegram_assistant": {
+                "environment": {
+                    "TELEGRAM_STATE_FILE": "C:\\Users\\pisti\\AI-Setup\\scripts\telegram-state-assistant.json",
+                    "TELEGRAM_ENV_FILE": "C:\\Users\\pisti\\AI-Setup\\.env",
+                    "PYTHONUTF8": "1",
+                    "TELEGRAM_BOT_KEY_NAME": "TELEGRAM_BOT_ASSISTANT"
+                },
+                "command": [
+                    "C:\\Users\\pisti\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+                    "C:\\Users\\pisti\\AI-Setup\\scripts\telegram-mcp.py"
+                ],
+                "type": "local",
+                "codemode": false,
+                "cwd": "C:\\Users\\pisti\\AI-Setup\\scripts",
+                "protocol": "legacy"
+            },
+            "hermes_agent": {
+                "environment": {
+                    "PYTHONUTF8": "1"
+                },
+                "command": [
+                    "C:\\Users\\pisti\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+                    "C:\\Users\\pisti\\AppData\\Local\\hermes\\skills\\productivity\\google-workspace\\scripts\\mcp-hermes-http.py"
+                ],
+                "type": "local",
+                "codemode": false,
+                "cwd": "C:\\Users\\pisti\\AppData\\Local\\hermes\\skills\\productivity\\google-workspace\\scripts",
+                "protocol": "legacy"
+            },
+            "browser_chat": {
+                "command": [
+                    "npx",
+                    "-y",
+                    "@anthropic-ai/mcp-server-browser"
+                ],
+                "type": "local",
+                "env": {
+                    "BROWSER_HEADLESS": "false"
+                }
+            },
+            "prompt_chat": {
+                "command": [
+                    "npx",
+                    "-y",
+                    "@anthropic-ai/mcp-server-memory"
+                ],
+                "type": "local",
+                "env": {
+                    "MEMORY_DB_PATH": "C:/Users/pisti/.claude/memory/state.db"
+                }
+            }
+        }
+    }
+}
