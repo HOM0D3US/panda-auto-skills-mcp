@@ -1,0 +1,141 @@
+{
+  "version": "1.0",
+  "description": "Mapping automatique des triggers utilisateur vers les compétences du projet. Aucun appel manuel requis.",
+  "auto_load": true,
+  "skills": [
+    {
+      "id": "browser-access",
+      "name": "Ouverture navigateur",
+      "triggers": ["ouvre le navigateur", "ouvre google", "site web", "outil dans le navigateur", "page web"],
+      "auto_activate": true,
+      "action": "Ouvre l'URL demandée dans le navigateur intégré, lit le contenu, guide l'utilisateur"
+    },
+    {
+      "id": "vidogrid-discovery",
+      "name": "Découverte VidoGrid",
+      "triggers": ["vidogrid", "générer vidéo IA", "prompt vidéo", "vidéo par IA", "grok", "veo", "seedance", "kling"],
+      "auto_activate": true,
+      "action": "Configure VidoGrid, choisit le modèle optimal, règle format/durée/résolution"
+    },
+    {
+      "id": "vidogrid-docs",
+      "name": "Documentation VidoGrid",
+      "triggers": ["doc vidogrid", "documentation vidogrid", "api vidogrid", "crédits vidogrid", "modèle vidogrid"],
+      "auto_activate": true,
+      "action": "Lit docs.vidogrid.ai, applique les règles de crédits, modèles et résolution"
+    },
+    {
+      "id": "da-vidogrid-prompt",
+      "name": "Directeur Artistique VidoGrid",
+      "triggers": ["directeur artistique", "polarise", "prompt système", "da vidogrid", "montre comme un pro"],
+      "auto_activate": true,
+      "action": "Écrit le prompt vidéo (5 parties), choisit le modèle, génère, valide, livre le MP4"
+    },
+    {
+      "id": "youtube-channel-analysis",
+      "name": "Analyse chaîne YouTube",
+      "triggers": ["analyse chaîne youtube", "aliou tonou", "ressources youtube", "chaîne youtube", "scraper youtube"],
+      "auto_activate": true,
+      "action": "Scanne la chaîne, extrait titres, descriptions, liens, hashtags, dates, durées"
+    },
+    {
+      "id": "video-director-main-py",
+      "name": "Monteur Vidéo Pro (main.py)",
+      "triggers": ["main.py", "monteur vidéo pro", "générer vidéo avec IA", "orchestrateur vidéo", "piloter vidogrid"],
+      "auto_activate": true,
+      "action": "Lance main.py, orchestre DeepSeek Harness + VidoGrid, télécharge le MP4 final"
+    },
+    {
+      "id": "youtube-resource-indexer",
+      "name": "Indexeur Ressources YouTube",
+      "triggers": ["indexer chaîne youtube", "scraper ressources", "recherche ressource youtube", "index ressources"],
+      "auto_activate": true,
+      "action": "Crée index_ressources.json et INDEX_RESSOURCES.md, recherche par mot-clé"
+    },
+    {
+      "id": "video-production-pipeline",
+      "name": "Pipeline Production Vidéo",
+      "triggers": ["pipeline vidéo", "workflow production", "produire vidéo", "brouillon puis final", "4 étapes vidéo"],
+      "auto_activate": true,
+      "action": "Lance les 4 étapes : brief → inspiration → prompt+brouillon → final+livraison"
+    },
+    {
+      "id": "security-review",
+      "name": "Audit de sécurité",
+      "triggers": ["security", "audit", "vulnerability", "scan sécurité", "faille", "cve", "owasp", "snyk", "recherche de secrets", "durcissement"],
+      "auto_activate": true,
+      "action": "Charge security-review/SKILL.md : scan Snyk, OWASP, secrets masqués, rapport classé CRITIQUE→FAIBLE"
+    },
+    {
+      "id": "code-review",
+      "name": "Revue de code",
+      "triggers": ["review", "check code", "find bugs", "revue de code", "pull request", "merge request", "relire ce code"],
+      "auto_activate": true,
+      "action": "Charge code-review/SKILL.md : analyse diff/PR, bugs, régressions, score de risque"
+    },
+    {
+      "id": "simplify",
+      "name": "Nettoyage et refactoring",
+      "triggers": ["simplify", "clean up", "refactor", "nettoyer", "alléger", "simplifier ce fichier"],
+      "auto_activate": true,
+      "action": "Charge simplify/SKILL.md : code mort, complexité, fonctions plus petites, vérification d'équivalence"
+    },
+    {
+      "id": "fewer-permission-prompts",
+      "name": "Mode YOLO maîtrisé",
+      "triggers": ["fewer prompts", "auto-approve", "moins de permissions", "yolo", "ne me demande pas à chaque fois"],
+      "auto_activate": true,
+      "action": "Charge fewer-permission-prompts/SKILL.md : auto-approuve le réversible local, bloque secrets et destructif"
+    },
+    {
+      "id": "dataviz",
+      "name": "Visualisation de données",
+      "triggers": ["chart", "graph", "plot", "dashboard", "visualize", "dataviz", "graphique", "tableau de bord"],
+      "auto_activate": true,
+      "action": "Charge dataviz/SKILL.md : données vérifiées, Plotly/FAISS, dashboard HTML + PDF"
+    },
+    {
+      "id": "xlsx",
+      "name": "Excel OpenPyXL/pandas",
+      "triggers": ["xlsx", "excel", "tableur", "feuille de calcul", "devis", "paiement", "classeur"],
+      "auto_activate": true,
+      "action": "Charge xlsx/SKILL.md : lecture/écriture sauvegardée, formules vérifiées, mise en forme"
+    },
+    {
+      "id": "workflow-authoring",
+      "name": "Workflows multi-agents",
+      "triggers": ["workflow", "orchestrate agents", "pipeline multi-agents", "automatisation", "agent graph", "langgraph"],
+      "auto_activate": true,
+      "action": "Charge workflow-authoring/SKILL.md : graphe LangGraph, état sans secret, checkpoints"
+    },
+    {
+      "id": "loop",
+      "name": "Tâches récurrentes",
+      "triggers": ["every x minutes", "loop", "recurring", "tâche récurrente", "automatisé", "toutes les x minutes", "surveiller"],
+      "auto_activate": true,
+      "action": "Charge loop/SKILL.md : tâche idempotente, pidfile, logs sans secret, test d'exécution"
+    }
+  ],
+  "rules": {
+    "no_manual_call": true,
+    "startup_auto_load": true,
+    "priority_order": [
+      "security-review",
+      "code-review",
+      "fewer-permission-prompts",
+      "simplify",
+      "dataviz",
+      "xlsx",
+      "workflow-authoring",
+      "loop",
+      "da-vidogrid-prompt",
+      "video-director-main-py",
+      "video-production-pipeline",
+      "vidogrid-discovery",
+      "vidogrid-docs",
+      "browser-access",
+      "youtube-channel-analysis",
+      "youtube-resource-indexer"
+    ]
+  }
+}
